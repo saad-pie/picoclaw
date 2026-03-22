@@ -1,0 +1,11 @@
+{
+  "name": "PicoClaw Dev Environment",
+  "image": "mcr.microsoft.com/devcontainers/python:3.11",
+  "features": {
+    "ghcr.io/devcontainers/features/go:1": {
+        "version": "1.24"
+    }
+  },
+  "postCreateCommand": "pip install flask && git clone https://github.com/sipeed/picoclaw.git internal-picoclaw && cd internal-picoclaw && go build -o ../picoclaw main.go",
+  "forwardPorts": [7860]
+}
